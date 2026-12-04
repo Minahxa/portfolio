@@ -246,6 +246,13 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     document: `
       <rect x="38" y="30" width="104" height="132" rx="20"/>
       <rect x="58" y="56" width="104" height="132" rx="20"/>`,
+    disc: `
+      <circle cx="100" cy="100" r="62"/>
+      <circle cx="100" cy="100" r="18"/>
+      <circle cx="100" cy="44"  r="11"/>
+      <circle cx="156" cy="100" r="11"/>
+      <circle cx="100" cy="156" r="11"/>
+      <circle cx="44"  cy="100" r="11"/>`,
     portal: `
       <rect x="26" y="26" width="148" height="148" rx="34"/>
       <rect x="58" y="58" width="84" height="84" rx="22"/>

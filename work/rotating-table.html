@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotating Table | Amina Abdi</title>
+<meta name="description" content="A physical computing prototype: a dining table that brings four people with different diets the right dish, and never moves while a hand is near it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-name">Amina Abdi</a>
+  <div class="nav-links">
+    <a href="../index.html#work">Work</a>
+    <a href="../philosophy.html">Philosophy</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#contact">Contact</a>
+  </div>
+  <div class="clock"></div>
+</nav>
+
+<header class="case-hero">
+  <div class="wrap" style="padding-inline:0">
+    <div class="case-hero-grid">
+      <div>
+        <span class="marker">01 · Physical computing</span>
+        <h1 class="case-title">Rotating<br>Table</h1>
+        <p class="case-sub">
+          Four people, four diets, one table. A dining platform that delivers
+          the right dish to the right seat, and stops dead the moment a hand
+          reaches in.
+        </p>
+      </div>
+      <div class="glass-mark" data-shape="disc"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap case-body" style="padding-bottom:4rem">
+
+  <dl class="case-facts">
+    <div><dt>Type</dt><dd>Physical computing prototype</dd></div>
+    <div><dt>My role</dt><dd>Design and sketching</dd></div>
+    <div><dt>Team</dt><dd>Four people</dd></div>
+    <div><dt>Built with</dt><dd>Arduino, stepper, ultrasonic sensor, servo, LCD</dd></div>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>
+    A group sits down to eat together and everyone orders differently: vegan,
+    vegetarian, halal, no restriction. Getting the right plate to the right
+    person takes coordination, and the passing, waiting and clearing that
+    follows keeps interrupting the thing people actually came for, which is
+    each other.
+  </p>
+  <p>
+    So the question we set was not "how do we automate a waiter?" It was
+    whether an ordinary table could handle delivery and clearing quietly enough
+    that the meal stops being interrupted.
+  </p>
+
+  <h2>Where I came in</h2>
+  <p>
+    I worked the design side: sketching the system and the flow before anything
+    was wired. With a build this physical, drawing is the cheapest way to find
+    out that an idea does not work. Both of the mistakes that would have cost
+    us most were visible on paper first.
+  </p>
+
+  <h2>The prototype we threw away</h2>
+  <p>
+    Our first concept was a conveyor belt running from a kitchen past four
+    tables, with a button at each seat. Sketching it in side view is what
+    exposed the problem: the belt needed to reach further than our cables did,
+    and the stepper we had could barely drive it.
+  </p>
+
+  <figure class="case-figure">
+    <img src="../assets/img/p3-belt.jpg" alt="Annotated side-view sketch of the conveyor belt concept, marking the reachable cable length against the unused belt length, and noting the stepper was too slow">
+    <figcaption>The belt concept, annotated with the two problems that killed it, and the conclusion that sent us to a rotating table.</figcaption>
+  </figure>
+
+  <p>
+    The annotation in the corner is the whole decision: put the motor in the
+    centre and it only ever makes short ninety degree turns. One sketch
+    converted a hardware failure into the geometry of the final design.
+  </p>
+
+  <h2>The redesign</h2>
+  <p>
+    A square table with a circular platform at its centre, four seats around
+    it, and the motor underneath on a vertical shaft. Top view for the layout,
+    cross section for the mechanics, because the two drawings answer different
+    questions and we kept confusing them when we only had one.
+  </p>
+
+  <figure class="case-figure">
+    <img src="../assets/img/p3-table.jpg" alt="Two sketches: a top view of the square table with a central rotating platform, four numbered seats, dish bin and servo arm, and a cross section showing the motor beneath the table on a vertical shaft">
+    <figcaption>Top view for layout and seating, cross section for the shaft and clearance under the platform.</figcaption>
+  </figure>
+
+  <h2>Storyboarding one dining cycle</h2>
+  <p>
+    Before committing to the build I storyboarded a single meal end to end, four
+    panels: staff load a dish, the platform turns ninety degrees per seat, a
+    diner reaches in and the motor stops, the servo arm sweeps the empty plate
+    into the bin.
+  </p>
+
+  <figure class="case-figure">
+    <img src="../assets/img/p3-storyboard.jpg" alt="Four-panel hand-drawn storyboard of one dining cycle: staff place a dish, the stepper turns ninety degrees per seat with a countdown on the LCD, the diner reaches in and the motor stops, the servo arm sweeps empty plates into the bin">
+    <figcaption>One dining cycle. Panel three is where the project's most important rule appeared.</figcaption>
+  </figure>
+
+  <p>
+    Panel three is the one that mattered. Drawing a hand reaching into a
+    spinning platform made it obvious that this is a machine moving right next
+    to people, and that no convenience feature can be allowed to outrank
+    stopping. That became the system's first rule rather than a feature added
+    later.
+  </p>
+
+  <p class="pull">
+    The platform never turns while a hand is detected. Every other command
+    waits behind that one.
+  </p>
+
+  <h2>Deciding what was worth building</h2>
+  <p>
+    We had more ideas than pins on the board, so we sorted every requirement
+    into must, should and could before writing any code. Delivery, hand
+    detection and clearing were musts. The countdown and the home position were
+    shoulds. The remote, buzzer, fan and status lights were coulds, and the
+    lights were the thing we cut when the pin budget ran out.
+  </p>
+  <p>
+    Sorting the list in advance meant the cut was a decision rather than a
+    panic. We knew before we started which features we were prepared to lose.
+  </p>
+
+  <h2>Designing the feedback</h2>
+  <p>
+    A diner cannot see the Arduino deciding anything, so the table has to say
+    what it is doing. The LCD reports state in plain words, "Food is arriving
+    from the Kitchen", "Hand detected", alongside the seat number and a
+    countdown. A buzzer sounds when food lands, so the information does not
+    depend on reading a small screen from a seated position.
+  </p>
+
+  <figure class="case-figure">
+    <img src="../assets/img/p3-built.jpg" alt="The assembled prototype: a black foam board table with the circular platform, breadboard, LCD display, ultrasonic sensor and Arduino wired together">
+    <figcaption>The built prototype, with the platform, LCD and ultrasonic sensor assembled.</figcaption>
+  </figure>
+
+  <h2>What I took from it</h2>
+  <p>
+    That sketching is at its most valuable when the thing you are designing has
+    moving parts. On a screen a bad idea costs you a rebuild. Here it would have
+    cost a motor, a week, and a belt we could not have cabled anyway. Both of
+    our worst ideas died on paper for the price of a pencil.
+  </p>
+
+  <nav class="case-nav">
+    <a href="../index.html#work">← All work</a>
+    <a href="roombridge.html">Next: RoomBridge →</a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <span>Amina Abdi</span>
+  <span>Built with AI assistance</span>
+  <span>&copy; 2026</span>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
