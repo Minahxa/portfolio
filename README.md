@@ -15,6 +15,7 @@ it runs.
 ├── index.html              Home: hero, about, selected work, experience, gallery, contact
 ├── philosophy.html         Design philosophy
 ├── work/
+│   ├── rotating-table.html
 │   ├── roombridge.html
 │   ├── family-of-buttons.html
 │   ├── smartenroll.html
